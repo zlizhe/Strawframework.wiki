@@ -26,7 +26,7 @@ strawframework		        strawframework 核心文件
 
 
 return [
-    //數據庫設置
+    //数据库设置
     'db' => [
         //mysql example
         'winterspring' => [
@@ -82,25 +82,25 @@ return [
     'modules' => [
         //主要
         'winterspring' => 'www',
-        //賬號系統
+        //账号系统
         'passport' => 'passport',
-        //後臺管理 core
+        //后台管理 core
         'straw' => 'straw',
     ],
 
-    //模塊們使用的協議
+    //模块们使用的协议
     'module_protocol' => [
         //主要
         'winterspring' => 'http',
-        //賬號系統
+        //账号系统
         'passport' => 'http',
-        //後臺管理 core
+        //后台管理 core
         'straw' => 'http',
     ],
 
-    //常用設置
+    //常用设置
     'config' => [
-        //網站域名
+        //网站域名
         'site_domain' => 'xwg.cc',
         //本module
         'module_name' => 'winterspring',
@@ -110,9 +110,9 @@ return [
         'router' => 'PATH_INFO',
         //default database
         'database' => 'winterspring',
-        //是否啟用 cache  false or name
+        //是否启用 cache  false or name
         'cache' => 'winterspring_redis',
-        //默認緩存時間 5min = 300
+        //默认缓存时间 5min = 300
         'cache_expire' => 1,
     ],
 ];
@@ -353,6 +353,9 @@ $type 支持的类型有 ['int', 'string', 'array', 'double']
 $data 为需要转换的数值
 $fileter 转换完成后用以下方法过滤 支持多重过滤 ['trim', 'htmlspecialchars']
 
+=== 创建文件夹 ===
+ creatDir($dir);
+
 === 汉字转拼音 ===
  word2py($word);
 
@@ -361,8 +364,8 @@ $fileter 转换完成后用以下方法过滤 支持多重过滤 ['trim', 'htmls
 
 === 获取客户端 IP ===
  getClientIp($type = 0, $adv=false);
-@param integer $type 返回類型 0 返回IP地址 1 返回IPV4地址數字
-@param boolean $adv 是否進行高級模式獲取（有可能被偽裝）
+@param integer $type 返回类型 0 返回IP地址 1 返回IPV4地址数字
+@param boolean $adv 是否进行高级模式获取（有可能被伪装）
 
 === 通过IP地址取得所在区域 ===
  getLocation($getip);
@@ -382,17 +385,17 @@ $fileter 转换完成后用以下方法过滤 支持多重过滤 ['trim', 'htmls
 === 页面跳转 ===
  redirect($url, $time=0, $msg='');
 
-=== 加密与解密 ===
+=== 通过加密与解密 ===
 
 == 扩展 ==
 
 === 生成二维码 ===
  run($txt, $output=false, $level=QR_ECLEVEL_L, $size=6, $margin = 4, $saveandprint=false)
  /**
- *  生成二維碼
- *  @param $txt 生成文本 或 鏈接
- *  @param $output 保存二維碼為圖像 png false 則直接輸出
- *  @param $level 可恢復級別
+ *  生成二维码
+ *  @param $txt 生成文本 或 链接
+ *  @param $output 保存二维码为图像 png false 则直接输出
+ *  @param $level 可恢复级别
  *  @param $size qrcode 大小
  */
  vendors\GenQrcode::run('我是数据');
@@ -400,18 +403,18 @@ $fileter 转换完成后用以下方法过滤 支持多重过滤 ['trim', 'htmls
 === 生成验证码 ===
  <nowiki>
  $config = [
-	'fontSize'    =>    32.9,    // 驗證碼字體大小
-	'length'      =>    4,     // 驗證碼位數
-	'useNoise'    =>    true, // 驗證碼雜點
-	// 驗證碼字體使用 vendors/Verify/ttfs/5.ttf
-	'useZh'     =>  false,           // 使用中文驗證碼 
-	// 開啟驗證碼背景圖片功能 隨機使用 vendors/Verify/bgs 目錄下麵的圖片
-	'useImgBg'  =>  false,           // 使用背景圖片 
-	'useCurve'  =>  false,            // 是否畫混淆曲線
-	'imageH'    =>  0,               // 驗證碼圖片高度
-	'imageW'    =>  270,               // 驗證碼圖片寬度
-	'fontttf'   =>  '',              // 驗證碼字體，不設置隨機獲取
-	'bg'        =>  array(255,255,255),  // 背景顏色
+	'fontSize'    =>    32.9,    // 验证码字体大小
+	'length'      =>    4,     // 验证码位数
+	'useNoise'    =>    true, // 验证码杂点
+	// 验证码字体使用 vendors/Verify/ttfs/5.ttf
+	'useZh'     =>  false,           // 使用中文验证码 
+	// 开启验证码背景图片功能 随机使用 vendors/Verify/bgs 目录下麵的图片
+	'useImgBg'  =>  false,           // 使用背景图片 
+	'useCurve'  =>  false,            // 是否画混淆曲线
+	'imageH'    =>  0,               // 验证码图片高度
+	'imageW'    =>  270,               // 验证码图片宽度
+	'fontttf'   =>  '',              // 验证码字体，不设置随机获取
+	'bg'        =>  array(255,255,255),  // 背景颜色
  ];
 
  $Verify = new vendors\verify($config); 
