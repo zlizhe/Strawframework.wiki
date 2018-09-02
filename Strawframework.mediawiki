@@ -1,5 +1,7 @@
 Welcome to the strawframework wiki!
 
+当前版本: v1.15
+
 == 文件结构 ==
  <nowiki>
 protected			API逻辑代码文件目录
