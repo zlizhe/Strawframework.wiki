@@ -1,6 +1,6 @@
 Welcome to the strawframework wiki!
 
-当前版本: v1.15
+Version 2.0
 
 ## 文件结构
 ``` bash
