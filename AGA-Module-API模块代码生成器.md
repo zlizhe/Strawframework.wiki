@@ -23,7 +23,7 @@
 
 > 这里是一个示例配置文件 protected/config/config.php
 
-`
+```
 return [
     'db' => [
         //mysql db
@@ -44,7 +44,7 @@ return [
         'database' => 'winterspring',
     ]
 ]
-`
+```
 
 
 > 创建 Model 之前我们首先要配置好 config 中有关数据库相关的配置 并保证 DB_TYPE => mysql, config => database 是我们的数据库配置 key 
