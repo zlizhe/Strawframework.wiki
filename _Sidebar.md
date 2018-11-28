@@ -1,7 +1,3 @@
-Strawframework
-
-***
-
 [Cookbook V3](Cookbook-For-Version-3)
 
 * Request
