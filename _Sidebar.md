@@ -2,7 +2,7 @@
 
 * Request
   * [Input](v3-input)
-  * [Router](v3-router)
+  * [Router Controller](V3-Router-Controller)
   * [Request Object](v3-request-object)
 * Business
   * [Service](v3-service-logic#service)
