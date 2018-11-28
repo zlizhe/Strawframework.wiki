@@ -1,7 +1,7 @@
 
 _Newest Version 2.0_
 
-Version 1.15 - Version 2.0
+Version 0.1 - 1.15 and Version 2.0
 
 ***
 
