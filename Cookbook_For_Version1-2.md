@@ -1,6 +1,9 @@
-Welcome to the strawframework wiki!
 
-Version 2.0
+_Newest Version 2.0_
+
+Version 1.15 - Version 2.0
+
+***
 
 ## 文件结构
 ``` bash
