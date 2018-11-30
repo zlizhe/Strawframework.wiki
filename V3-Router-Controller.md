@@ -1,5 +1,3 @@
-
-
 ## Router Controller
 
 文件位于 Controller/VERSION/NAME.php
