@@ -43,9 +43,53 @@ protected function defaultFilters(): array {
 
 ## 自定义过滤
 
+针对某一传入值可做单独的过滤处理
+
+```
+/**
+* 用户名称
+* @Column (name='user_name', type='string')
+*/
+protected $userName;
+//我是 userName 属性 (传入字段为 user_name) 的自定义过滤器
+public function setUserName($v) {
+    return strip_tags($v);
+}
+```
+
+> set 属性名 方法接收这个属性对应的字段传入值数据作为第一个参数, 需要 return 处理完成后的结果
+
+> 对传入字段对应属性 userName 使用 strip_tags() 方法过滤
+
+## 自定义取值
+
+```
+//我是 id 属性 (传入字段为 id) 的自定义取值器
+public function getId() {
+    return 'NewId';
+}
+```
+
+> 使用自定义取值器后, 在 Controller 子类中通过 $this->getRequest()->getId(); 即直接返回自定义取值器的内容
+
 ## 手动类型转换
 
+```
+/**
+* $value 待转换数据源
+* $type 目标类型
+* @return 转换类型后的数据
+*/
+$res = RquestObject::convert($value, $type);
+```
+
 ## 获取 Ro 子类的所有属性 (所有传入字段值)
+
+```
+\Ro\v0\User()->getRos();
+```
+
+任意 Ro 子类调用 getRos() 方法返回该子类已传入字段的所有传入值 (array), 格式为 [PropertyName => Value] (Value 是通过 get 方法取值, 会被自定义取值器与自定义过滤器命中)
 
 ## 获得传入字段值
 
@@ -53,4 +97,8 @@ protected function defaultFilters(): array {
 RequestObject::$call
 ```
 
-在任意位置通过此返回可获取当前传入字段值的原始返回结果集(未进行处理), 没有必要不要通过此方法获取值, 通常应当在 Controller 子类中通过 $this->getRequests() [获取传入字段值](V3-Router-Controller#获取传入值 Ro) (这可以获取所有必要值)
+在任意位置通过此返回可获取当前传入字段值的原始返回结果集(未进行处理), 没有必要不要通过此方法获取值, 通常应当在 Controller 子类中通过 $this->getRequests() [获取传入字段值](V3-Router-Controller#获取传入值-Ro) (这可以获取所有必要值)
+
+***
+
+> Ro 传入字段值若需要自动验证是否为空见 [方法必填项验证](V3-Router-Controller#Required)
