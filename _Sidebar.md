@@ -1,3 +1,5 @@
+![Strawframework](https://web.zlizhe.com/sflogo.png)
+
 [Cookbook V3](Cookbook-For-Version-3)
 
 * Request
