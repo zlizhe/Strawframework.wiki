@@ -1,10 +1,13 @@
-## Router Controller
+# Router Controller
 
-文件位于 Controller/VERSION/NAME.php
+## 申明
+
+子类位于 Controller/VERSION/NAME.php
 
 继承 Strawframework\Base\Controller
 
-### Controller 类必须携带注释 @Ro
+## Router Controller
+> 作为 Router 的 Controller 类必须携带注释 @Ro
 
 ```
 namespace Controller\v0;
@@ -35,7 +38,8 @@ class User extends RequestObject
 ***
 
 
-### 每个 Controoler Method 若用于 Router Action (即被URL请求)必须申明为 **public** 并携带 @request 注释
+## Request Router
+每个 Controoler Method 若用于 Router Action (即被URL请求)必须申明为 **public** 并携带 @request 注释
 
 
 **必填** 最终访问 URL GET */VERSION/CONTROLLER_NAME/URI*
@@ -63,6 +67,8 @@ public function user()
 public function addUser()
 ```
 
+## Required
+
 **可选** 本访问必填字段申明, 逗号分割多个字段, 字段名应为 **Ro 处申明的属性名(Property, 必须是该 Ro 类的 Property), 非实际传入字段名** (非常重要, 如字段名下划线分割(first_name) Ro 字段名驼峰法表示(firstName), 在这里必须使用 Ro 字段名(firstName) 来申明为必填字段)
 
 ```
@@ -79,7 +85,7 @@ public function addUser()
 public function addUser()
 ```
 
-### 获取传入值 Ro
+## 获取传入值 Ro
 
 在 Controller 子类中如上述 Controller/User.php User Controller addUser 方法中
 
@@ -92,4 +98,15 @@ $this->getRequests()->getColumnName(); //指定名称获取每个字段值
 $this->getRequests()->getFirstName(); //获取上例中的 first_name 传入字段
 ```
 
-> RequestObject::$call 获取未经处理 (未经过 Ro 子类) 的接收参数值, 若无非常必要的理由不使用该数据
+> RequestObject::$call 获取未经处理 (未经过 Ro 子类) 的接收参数值, 若无非常必要的理由不使用该数据 [获得传入字段值](V3-Request-Object#获得传入字段值)
+
+
+***
+
+输出错误请见 [Error](V3-Output#Error)
+
+输出页面请见 [View](V3-View)
+
+输出数据请见 [Result](V3-Output)
+
+***
