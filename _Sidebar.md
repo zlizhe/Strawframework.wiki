@@ -1,4 +1,3 @@
-![Strawframework](https://web.zlizhe.com/sflogo.png)
 
 * Request
   * [Input](V3-Input)
