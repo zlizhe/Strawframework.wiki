@@ -17,7 +17,7 @@ class Member extends Service
 
 ## 调用
 
-在 **Controller** 内可调用 Service 下的服务
+在 **Controller** （且仅能在 Controller）内调用 Service 下的服务
 
 ```
 // 调用 Member Service 下的 getUser() 方法
@@ -49,7 +49,7 @@ class User extends Logic
 
 ## 调用
 
-当前业务中需要的常量应定义于 Logic 类中
+当前业务中需要的 **常量** 应定义于 Logic 类中
 
 ```
 //男
@@ -63,7 +63,7 @@ const AGE_MIN = 1;
 const AGE_MAX = 99;
 ```
 
-在 Service 中调用 Logic 执行业务逻辑操作
+在 **Service** （且仅能在 Service） 中调用 Logic 执行业务逻辑操作
 
 ```
 $this->getLogic('User')->getUserViaId($uid);
@@ -136,7 +136,7 @@ $dvo->_setAlias('age', 'minAge', $ages['minAge'])
 
 > 若第三个参数传入数组类型, 则会创建一个与 Dvo 属性类型相同的数组, 如属性为 age => string, 别名 ages 传入 [1,2,3], ages 别名为 ["1","2","3"]
 
-### 创建 Sql 结构
+### 条件构建
 
 ```
 $data['sex'] = ':sex';
