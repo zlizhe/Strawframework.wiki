@@ -28,6 +28,8 @@ class User extends RequestObject
 protected $id;
 ```
 
+Ro 的属性名称(如这里的 $id)可与真实字段名称(name='id') 不同
+
 > 预期字段类型支持 'int', 'float', 'bool', 'string', 'array' (部分类型仅当 Input 格式为 JSON 时支持 [Input JSON](V3-Input#Json))
 
 ## 批量过滤
