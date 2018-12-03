@@ -17,7 +17,7 @@ class Member extends Service
 
 ## 调用
 
-在 Controller 内可调用 Service 下的服务
+在 **Controller** 内可调用 Service 下的服务
 
 ```
 // 调用 Member Service 下的 getUser() 方法
