@@ -152,7 +152,7 @@ public function __construct(string ...$msgKeyAndValue) {
 throw new \Error\Article('ID_INVALID', 'id'); //ID_INVALID 为占位符应在 ArticleError -> $errorCode 与 语言包 ArticleError 中存在
 ```
 
-这个 Error 将返回 error_code 为 1101, 错误消息见语言包 Output
+这个 Error 将返回 error_code 为 1101, 错误消息见语言包 [Language Output](V3-Language#Output)
 
 > 有多个占位符可连续输入变量或常量
 
