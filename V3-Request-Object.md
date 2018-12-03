@@ -2,7 +2,7 @@
 
 ## 申明
 
-子类位于 /Ro/VERSION/name.php
+子类位于 /Protected/Ro/VERSION/name.php
 
 继承 Strawframework\Base\RequestObject
 

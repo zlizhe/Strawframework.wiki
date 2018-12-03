@@ -2,7 +2,7 @@
 
 ## 申明
 
-子类位于 Controller/VERSION/NAME.php
+子类位于 /Protected/Controller/VERSION/NAME.php
 
 继承 Strawframework\Base\Controller
 
