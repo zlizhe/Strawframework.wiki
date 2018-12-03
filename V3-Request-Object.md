@@ -15,7 +15,7 @@ use Strawframework\Base\RequestObject;
 class User extends RequestObject
 ```
 
-> Ro 类的 VERSION 与 使用该 Ro 类的 CONTROLLER 共享 (如 /v0/user CONTROLLER 的 Ro 是 /vo/user RO)
+> Ro 类的 VERSION 与 使用该 Ro 类的 CONTROLLER 共享 (如 /v0/user CONTROLLER 的 Ro 是 /v0/user RO)
 
 ## 属性与传入字段
 
