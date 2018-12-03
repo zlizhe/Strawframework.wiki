@@ -24,7 +24,7 @@ class Member extends Service
 $this->getService('Member')->getUser();
 ```
 
-Service 应用于验证业务逻辑上的错误, 如添加用户时验证用户是否存在等复杂行为, 取回 Logic 返回值并按需处理 (Logic 返回的应为该业务所需的所有数据集合并由 Service 进行在处理)
+Service 应用于验证业务逻辑上的错误, 如添加用户时验证用户是否存在等复杂行为, 取回 Logic 返回值并按需处理 (Logic 返回的应为该业务所需的所有数据集合并由 Service 进行再处理)
 
 *同一个 Service 应设计用于多个 Controller 调用*
 
