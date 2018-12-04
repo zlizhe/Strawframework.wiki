@@ -6,7 +6,7 @@
 
 继承 Strawframework\Base\RequestObject
 
-```
+```php
 namespace Ro\v0;
 use Strawframework\Base\RequestObject;
 /**
@@ -21,7 +21,7 @@ class User extends RequestObject
 
 定义 获取 (get post put delete) 的数据名称, 定义 *protected* 属性并携带 注释 @Column(name='传入字段名称', type='预期字段类型')
 
-```
+```php
 /**
 * @Column (name='id', type='string')
 */
@@ -36,7 +36,7 @@ Ro 的属性名称(如这里的 $id)可与真实字段名称(name='id') 不同
 
 在 Ro 子类中重写方法 defaultFilters() 返回含有一个或多个过滤方法(仅 PHP 自带处理方法) 来实现对传入字段值的自定义过滤, 这样会对所有该 Ro 传入字段值进行过滤, 不建议添加超过 3 个过滤方法, 默认的过滤方法为 trim
 
-```
+```php
 // 返回一个或多个过滤方法
 protected function defaultFilters(): array {
     return ['trim'];
@@ -47,7 +47,7 @@ protected function defaultFilters(): array {
 
 针对某一传入值可做单独的过滤处理
 
-```
+```php
 /**
 * 用户名称
 * @Column (name='user_name', type='string')
@@ -65,7 +65,7 @@ public function setUserName($v) {
 
 ## 自定义取值
 
-```
+```php
 //我是 id 属性 (传入字段为 id) 的自定义取值器
 public function getId() {
     return 'NewId';
@@ -76,7 +76,7 @@ public function getId() {
 
 ## 手动类型转换
 
-```
+```php
 /**
 * $value 待转换数据源
 * $type 目标类型
@@ -87,7 +87,7 @@ $res = RquestObject::convert($value, $type);
 
 ## 获取 Ro 子类的所有属性 (所有传入字段值)
 
-```
+```php
 \Ro\v0\User()->getRos();
 ```
 
@@ -95,7 +95,7 @@ $res = RquestObject::convert($value, $type);
 
 ## 获得传入字段值
 
-```
+```php
 RequestObject::$call
 ```
 

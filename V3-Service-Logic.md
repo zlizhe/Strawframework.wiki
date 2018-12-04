@@ -6,7 +6,7 @@
 
 继承 Strawframework\Base\Service
 
-```
+```php
 namespace Service;
 use Strawframework\Base\Service;
 /**
@@ -19,7 +19,7 @@ class Member extends Service
 
 在 **Controller** （且仅能在 Controller）内调用 Service 下的服务
 
-```
+```php
 // 调用 Member Service 下的 getUser() 方法
 $this->getService('Member')->getUser();
 ```
@@ -38,7 +38,7 @@ Service 可调用 Logic 用于验证或执行具体的业务逻辑, 一个 Servi
 
 继承 Strawframework\Base\Logic
 
-```
+```php
 namespace Logic;
 use Strawframework\Base\Logic;
 /**
@@ -51,7 +51,7 @@ class User extends Logic
 
 当前业务中需要的 **常量** 应定义于 Logic 类中
 
-```
+```php
 //男
 const SEX_MALE = 'male';
 //女
@@ -65,7 +65,7 @@ const AGE_MAX = 99;
 
 在 **Service** （且仅能在 Service） 中调用 Logic 执行业务逻辑操作
 
-```
+```php
 $this->getLogic('User')->getUserViaId($uid);
 ```
 
@@ -82,7 +82,7 @@ Logic 类组装调用 Model 所需要的 DVO [Data View Object](V3-Data-View-Obj
 
 ### 创建 Dvo
 
-```
+```php
 $dvo = new \Dvo\User();
 ```
 
@@ -90,7 +90,7 @@ Dvo 就创建完成了, 使用 Dvo set属性名 方法为 Dvo 赋值(这并不�
 
 ### 赋值
 
-```
+```php
 $dvo->setUserName($name);
 ```
 
@@ -98,13 +98,13 @@ Dvo 中已经定义的属性都可以使用 set 方法进行赋值
 
 ### 连续赋值
 
-```
+```php
 $dvo->setUserName($ro->getUserName())->setSex($ro->getSex())->setAge($ro->getAge());
 ```
 
 ### 从 Ro 复制
 
-```
+```php
 $dvo = new \Dvo\User($ro);
 ```
 
@@ -112,7 +112,7 @@ $dvo = new \Dvo\User($ro);
 
 #### 指定需复制的字段
 
-```
+```php
 $dvo = new \Dvo\User($ro, 'id,userName');
 ```
 
@@ -120,7 +120,7 @@ $dvo = new \Dvo\User($ro, 'id,userName');
 
 #### 指定需复制的字段名称
 
-```
+```php
 $dvo = new \Dvo\User($ro, ['id' => 'id', 'userName' => 'user']);
 ```
 
@@ -128,7 +128,7 @@ $dvo = new \Dvo\User($ro, ['id' => 'id', 'userName' => 'user']);
 
 #### 设置别名
 
-```
+```php
 $dvo->_setAlias('age', 'minAge', $ages['minAge'])
 ```
 
@@ -138,7 +138,7 @@ $dvo->_setAlias('age', 'minAge', $ages['minAge'])
 
 ### 条件构建
 
-```
+```php
 $data['sex'] = ':sex';
 ```
 

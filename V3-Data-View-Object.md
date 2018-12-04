@@ -7,7 +7,7 @@
 
 继承 Strawframework\Base\DataViewObject
 
-```
+```php
 namespace Dvo;
 use Strawframework\Base\DataViewObject;
 /**
@@ -18,7 +18,7 @@ class User extends DataViewObject
 
 定义内置空数组 $dvoObject, Strawframework 内部使用, 需在每个 Dvo 子类中定义
 
-```
+```php
 public static $dvoObject = [];
 ```
 
@@ -26,7 +26,7 @@ public static $dvoObject = [];
 
 定义 数据库字段名称, 定义 *protected* 属性并携带 注释 @Column(name='数据库字段名称', type='字段类型')
 
-```
+```php
 /**
 * 用户名称
 * @Column (name='user_name', type='string')
@@ -42,7 +42,7 @@ Dvo 的属性名称(如这里的 $userName)可与真实字段名称(如这里的
 
 在 Dvo 子类中重写方法 defaultFilters() 返回含有一个或多个过滤方法(仅 PHP 自带处理方法) 来实现对传入字段值的自定义过滤, 这样会对所有该 Ro 传入字段值进行过滤, 不建议添加超过 3 个过滤方法, 默认的过滤方法为 trim
 
-```
+```php
 // 返回一个或多个过滤方法
 protected function defaultFilters(): array {
     return ['trim'];
@@ -53,7 +53,7 @@ protected function defaultFilters(): array {
 
 针对某一传入值可做单独的过滤处理
 
-```
+```php
 protected $setUpdateAt;
 //这里的写入器不允许手动指定数据
 public function setUpdateAt(): User
@@ -67,7 +67,7 @@ public function setUpdateAt(): User
 
 ## 自定义取值
 
-```
+```php
 public function getUpdateAt(): string
 {
     return $this->updateAt->toDateTime()->format('Y-m-d H:i:s');
@@ -80,7 +80,7 @@ public function getUpdateAt(): string
 
 如应用数据库 [Mongodb](V3-Mongodb) 可定义字段为 数组(list | dict), 应当为这种类型的字段做 [自定义写入器](#自定义写入) 来规范 Mongodb 查询/写入 的字段类型 
 
-```
+```php
 public function setFollowing(array $follow): User{
 
     $_convert = [
@@ -110,7 +110,7 @@ public function setFollowing(array $follow): User{
 
 following 字段数据如下
 
-```
+```json
 "following": {
     "uid": ObjectId("5bfcd18952c0ce064a215d13"),
     "follow_msg": "Hello, Strawframework",
@@ -122,7 +122,7 @@ following 字段数据如下
 
 ## Mongodb List
 
-```
+```php
 public function setOptions(array $options): User
 {
     $this->options = array_map(function($option): string{
@@ -134,7 +134,7 @@ public function setOptions(array $options): User
 
 options 字段数据如下
 
-```
+```json
 "options": ["arti", "cut"]
 ```
 

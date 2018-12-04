@@ -38,18 +38,20 @@ return new Result(状态码|错误码, '消息内容(可空)', [内容数组(可
 
 ### 手动指定输出
 
+设置 第三个参数为 True 手动指定输出类型
+
 ```
 // Json 输出
-return new Result(Code::SUCCESS, '', $userInfo)->toJson()
+return new Result(Code::SUCCESS, '', $userInfo, true)->toJson()
 
 // xml 输出
-return new Result(Code::FAIL, '', $userInfo)->toXml()
+return new Result(Code::FAIL, '', $userInfo, true)->toXml()
 
 // html 展示
-return new Result(Code::FAIL, '有个错误产生了')->toHtml()
+return new Result(Code::FAIL, '有个错误产生了', true)->toHtml()
 
 // jsonp 输出
-return new Result(Code::SUCCESS, '', $userInfo)->toJsonp([$fromParam])
+return new Result(Code::SUCCESS, '', $userInfo, true)->toJsonp([$fromParam])
 ```
 
 > Jsonp 参数 $fromParam 可指定通过参数获取 JSONP 方法名，默认为 callback, 即返回 callback({JSON_TEXT}) 方法包含的 JSONP 文本, 若传入 ->toJsonp('callable') 则使用 callable({JSON_TEXT}) 返回
