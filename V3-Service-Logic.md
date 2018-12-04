@@ -129,17 +129,54 @@ $dvo = new \Dvo\User($ro, ['id' => 'id', 'userName' => 'user']);
 #### 设置别名
 
 ```php
-$dvo->_setAlias('age', 'minAge', $ages['minAge'])
+$dvo->_setAlias('age', 'minAge', 30)
 ```
 
 当需要给同一个 Dvo 属性设置多个参数时可使用设置别名, 第一个参数为原 Dvo 属性名, 第二个参数为 属性别名, 第三个参数为属性值
 
-> 若第三个参数传入数组类型, 则会创建一个与 Dvo 属性类型相同的数组, 如属性为 age => string, 别名 ages 传入 [1,2,3], ages 别名为 ["1","2","3"]
+#### 数组别名
+
+创建一个与 Dvo 属性类型相同的数组, 如属性为 age => string, 别名 ages 传入 [1,2,3], ages 别名为 ["1","2","3"]
+
+```php
+$dvo->_setArrayAlias('age', 'ages', [10,20,30])
+```
+
 
 ### 条件构建
 
+使用 : 冒号 + 属性名进行预绑定占位
+
 ```php
-$data['sex'] = ':sex';
+$sex = ':sex';
 ```
 
 Model 将绑定 Dvo 属性 sex 于 :sex 值
+
+```php
+$dvo = new \Dvo\User();
+$dvo->setSex('male');
+
+$list = $this->getModel('User')->getList($dvo, ['sex' => ':sex']);
+```
+
+这里即将 Dvo 属性 sex 传入为 "male", 通过条件构建在 Model 中 :sex 将被替换为 male 字符, 见 [Model](V3-Model)
+
+#### 别名条件构建绑定
+
+我们为 Dvo 设置了一个或多个 别名/数组别名 后通过以下条件构建绑定 别名/数组别名 值
+
+```php
+//绑定别名 minAge 与 maxAge
+$dvo->_setAlias('age', 'minAge', $ages['minAge']);
+$dvo->_setAlias('age', 'maxAge', $ages['maxAge']);
+
+//条件构建, $and, $gte 与 $lte 是 Mongodb And >= <= 语法
+$data = [];
+$data['$and'] = [
+                ['age' => ['$gte' => ':_minAge']],
+                ['age' => ['$lte' => ':_maxAge']],
+            ];
+```
+
+> 别名/数组别名 设置后 通过 _ 下划线 + 别名的 方式进行绑定, 如这里设置了别名为 minAge 条件构建时使用 :_minAge 进行绑定

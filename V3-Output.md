@@ -11,7 +11,7 @@ Ouput 配置于 /Protected/Config/ENV/config.php
 
 ### 配置项目
 
-```
+```php
 'output_type' => 'json',
 ```
 
@@ -22,17 +22,17 @@ Ouput 配置于 /Protected/Config/ENV/config.php
 推荐输出内容的位置为 *Controller* 层, Error 项目可于任意位置抛出
 
 建议定义 Code 类于 /Protected/Common/Code.php 见 [扩展或改写 Code](#扩展或改写-Code)
-```
+```php
 use Common\Code;
 ```
 
 若未定义 Common\Code 则使用 Code 基类
 
-```
+```php
 use Strawframework\Common\Code
 ```
 
-```
+```php
 return new Result(状态码|错误码, '消息内容(可空)', [内容数组(可空)]);
 ```
 
@@ -40,7 +40,7 @@ return new Result(状态码|错误码, '消息内容(可空)', [内容数组(可
 
 设置 第三个参数为 True 手动指定输出类型
 
-```
+```php
 // Json 输出
 return new Result(Code::SUCCESS, '', $userInfo, true)->toJson()
 
@@ -66,7 +66,7 @@ Strawframework 内置返回值位于 /Strawframework/Common/Code.php
 
 ### 常用 Code
 
-```
+```php
 //成功 需要取返回结果
 const SUCCESS;
 
@@ -99,7 +99,7 @@ const SERVER_ERROR;
 
 定义 Code.php 于 /Protected/Common/Code.php 继承 Code 基类 \Strawframework\Common\Code 
 
-```
+```php
 namespace Common;
 class Code extends \Strawframework\Common\Code{
     //替换 SUCCESS
@@ -111,7 +111,7 @@ class Code extends \Strawframework\Common\Code{
 
 创建任意 Error 拦截器 于 /Protected/Error/ 继承 Error 基类 \Strawframework\Base\Error
 
-```
+```php
 /Protected/Error/User.php
 
 <?php
@@ -122,13 +122,13 @@ class User extends \Strawframework\Base\Error
 每个 Error 拦截器可定义一个 Error code (11), 每个错误可以定义一个 Error code (01), 最终的错误显示 code 为 1101, 为区分不同业务的来源应为不同业务(Controller)创建不同的 Error 拦截器
 
 
-```
+```php
 protected $code = '11';
 ```
 
 > $code 为当前业务的 Error code, code = 10 为 Strawframework 保留 code
 
-```
+```php
 //占位符 => 错误码
 protected $errorCode = [
     'ID_INVALID' => '01'
@@ -137,7 +137,7 @@ protected $errorCode = [
 
 申明 $errorCode 对应错误占位符 与 错误码
 
-```
+```php
 public function __construct(string ...$msgKeyAndValue) {
     //第二个参数为语言包 
     parent::__construct($msgKeyAndValue, 'ArticleError');
@@ -146,11 +146,28 @@ public function __construct(string ...$msgKeyAndValue) {
 
 > 调用父类方法时传入语言包名称, 加载语言包 /Protected/Lang/VERSION/LANG/ArticleError.php
 
+> 语言包占位符需要与以上错误码占位符相同
+
+```php
+//Protected/Error/User.php
+//错误码占位符
+protected $errorCode = [
+    'ID_INVALID' => '01'
+];
+
+
+//Protected/v0/zh_CN/UserError.php
+//语言包定义
+return [
+    'ID_INVALID' => 'Article id %s invalid.',
+];
+```
+
 创建错误语言包见 [Language Output](V3-Language#Output)
 
 ### 调用方法
 
-```
+```php
 throw new \Error\Article('ID_INVALID', 'id'); //ID_INVALID 为占位符应在 ArticleError -> $errorCode 与 语言包 ArticleError 中存在
 ```
 
@@ -158,8 +175,8 @@ throw new \Error\Article('ID_INVALID', 'id'); //ID_INVALID 为占位符应在 Ar
 
 > 有多个占位符可连续输入变量或常量
 
-```
-throw new \Error\Article('USER_INVALID', $userName, 'userId');
+```php
+throw new \Error\Article('USER_INVALID', 'userName', 'userId', ...);
 ```
 
 > error_code 与 Result 中的返回的 http code 不一样, http code 代表这个请求的状态, error_code 一般位于返回体(json/xml/html) 正文代表着这个请求的具体错误原因, 有无 msg 都应能确认该错误
@@ -168,13 +185,13 @@ throw new \Error\Article('USER_INVALID', $userName, 'userId');
 
 *包括 系统级错误 / Fatal Error / 主动抛出的异常 / Strawframework 异常 会返回 _ 开头的错误信息来方便跟踪异常具体情况, _ 开头的信息在生产环境 (APP_DEBUG = false) 时不会展示, 不要利用这些信息做业务处理*
 
-```
+```php
 throw new \Exception('Mongodb can not provide this method.');
 ```
 
 使用 该方法 抛出的异常/错误, 在生产环境(APP_DEBUG = false)时不会展示消息内容, 会展示统一消息 "An error has occurred." 常用于框架内部的错误, 该方法请勿传入第二参数
 
-```
+```php
 throw new Strawframework\Base\Error(ERROR_MSG); 
 ```
 该方法抛出 Strawframework 内部的可显示异常或错误, 使用 error_code 10 来区分业务逻辑产生的错误
