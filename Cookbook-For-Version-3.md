@@ -66,42 +66,42 @@ Strawframework # 框架主体
 ### 项目结构
 
 ```
-├── Protected # 所有业务相关的代码
-│   ├── Common # 公共代码库
-│   │   ├── Code.php # 返回值库
-│   │   └── Util.php # 公用库
-│   ├── Config # 配置文件
-│   │   └── development # development 环境的配置
-│   │       ├── caches.php
-│   │       ├── config.php # 主配置文件
-│   │       ├── databases.php
-│   │       └── log.php
-│   ├── Controller # 控制器
-│   │   └── v0 # 按版本或 Module 划分
-│   │       └── User.php # 某一个控制器
-│   ├── Dvo # Data View Object
-│   │   ├── Relation.php # 某一个 Dvo
-│   │   └── User.php
-│   ├── Error # 错误异常类
-│   │   └── User.php # 某一个异常类
-│   ├── Lang # 语言包
-│   │   └── v0 # 同 Controller 版本或 Module
-│   │       └── zh_CN # 语言包的语言(至少要含有配置中的默认语言包语言)
-│   │           └── UserError.php # 某一个语言包
-│   ├── Logic # Logic 类
-│   │   └── User.php
-│   ├── Model # Model 类
-│   │   └── User.php
-│   ├── Ro # Request Object
-│   │   └── v0 # 同 Controller 版本或 Module
-│   │       └── User.php # 某一个 Ro
-│   └── Service # Service 类
-│       └── Member.php
-├── Public # 资源类可被 Web Service 访问到的文件夹, 可放置静态资源 css / js 等
-│   ├── index.php
-│   └── Templates # 放置 HTML 模板
-├── Runtime # 缓存文件夹
-└── Strawframework # 框架主体
+Protected # 所有业务相关的代码
+   ├── Common # 公共代码库
+   │   ├── Code.php # 返回值库
+   │   └── Util.php # 公用库
+   ├── Config # 配置文件
+   │   └── development # development 环境的配置
+   │       ├── caches.php
+   │       ├── config.php # 主配置文件
+   │       ├── databases.php
+   │       └── log.php
+   ├── Controller # 控制器
+   │   └── v0 # 按版本或 Module 划分
+   │       └── User.php # 某一个控制器
+   ├── Dvo # Data View Object
+   │   ├── Relation.php # 某一个 Dvo
+   │   └── User.php
+   ├── Error # 错误异常类
+   │   └── User.php # 某一个异常类
+   ├── Lang # 语言包
+   │   └── v0 # 同 Controller 版本或 Module
+   │       └── zh_CN # 语言包的语言(至少要含有配置中的默认语言包语言)
+   │           └── UserError.php # 某一个语言包
+   ├── Logic # Logic 类
+   │   └── User.php
+   ├── Model # Model 类
+   │   └── User.php
+   ├── Ro # Request Object
+   │   └── v0 # 同 Controller 版本或 Module
+   │       └── User.php # 某一个 Ro
+   └── Service # Service 类
+       └── Member.php
+Public # 资源类可被 Web Service 访问到的文件夹, 可放置静态资源 css / js 等
+   ├── index.php
+   └── Templates # 放置 HTML 模板
+Runtime # 缓存文件夹
+Strawframework # 框架主体
 ```
 
 > 查看 [示例项目](https://github.com/StrawberryTeam/straw_test) 了解项目如何构建
