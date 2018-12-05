@@ -23,7 +23,7 @@ class User extends Model {
 protected $pre = 'straw_';
 ```
 
-> 不设置此参数使用数据库[配置](Cookbook-For-Version-3#配置)中的 DB_PREFIX 项目, 若未设置此项则无前缀
+> 不设置此参数使用 [数据库配置](Cookbook-For-Version-3#Databases-配置)中的 DB_PREFIX 项目, 若未设置此项则无前缀
 
 ## 表名定义
 
@@ -42,7 +42,7 @@ public function __construct() {
 }
 ```
 
-设置本 Model 连接的数据库 tag 详见数据库 [配置](Cookbook-For-Version-3#databases), 不设置此项目则连接配置选项中的 database tag
+设置本 Model 连接的数据库 tag 详见 [数据库配置](Cookbook-For-Version-3#Databases-配置), 不设置此项目则连接配置选项中的 database tag
 
 ## 调用
 
@@ -62,7 +62,7 @@ Model 支持的方法 insert / getOne / getAll 等 不同数据库见 [Mysql](V3
 
 ## 操作方法
 
-### 条件语句
+### query
 
 ```php
 $this->query([QUERY_LIST])
@@ -72,7 +72,7 @@ $this->query([QUERY_LIST])
 
 传入一个条件语句
 
-### 条件构建绑定
+### data
 
 ```php
 $this->data([BIND_LIST])
@@ -80,7 +80,7 @@ $this->data([BIND_LIST])
 
 > 传入 [条件构建](V3-Service-Logic#条件构建) 或 Pdo bind
 
-### 查询字段 
+### field
 
 ```php
 $this->field('id,title'|['id'=>true,'title'=>false])
@@ -88,7 +88,7 @@ $this->field('id,title'|['id'=>true,'title'=>false])
 
 > 需查询的字段名 逗号分割, 数组形式或指定 true 展示, false 不展示该字段(false 仅 Mongodb 支持)
 
-### ORDER
+### order
 
 ```php
 $this->order('id DESC'|['id' => 'desc', 'cid' => 'desc'])
@@ -96,7 +96,7 @@ $this->order('id DESC'|['id' => 'desc', 'cid' => 'desc'])
 
 > 查询按 id DESC 或 多组 ['id' => 'desc', 'cid' => 'desc'] 排序, 不同数据库如 Mongodb 时虽然会对 DESC > -1 做出处理, 但依然建议直接使用该数据库方法如 ['id' => -1]
 
-### OFFSET
+### offset
 
 ```php
 $this->offset(10)
@@ -104,7 +104,7 @@ $this->offset(10)
 
 > 查询开始量
 
-### LIMIT
+### limit
 
 ```php
 $this->limit(20)
@@ -113,7 +113,7 @@ $this->limit(20)
 > 查询最大数量
 
 
-### 附加选项
+### options
 
 ```php
 $this->options([OPTIONS_LIST])
@@ -121,13 +121,13 @@ $this->options([OPTIONS_LIST])
 
 > 添加附加选项, 若连接的数据库驱动支持或需要此项目时, 输入预期选项进行操作
 
-### 数据缓存
+### cache
 
 ```php
 $this->cache($cacheKey, $expTime = DEFAULT_CACHEEXPIRE)
 ```
 
-> 传入缓存 key $cacheKey, 传入 true(bool) 则自动生成缓存 key (使用这种方式无法精确删除缓存数据只能依靠过期时间自动清除) 与 过期时间(Second) 默认的过期时间是配置项目 cache_expire 见  [配置](Cookbook-For-Version-3)
+> 传入缓存 key $cacheKey, 传入 true(bool) 则自动生成缓存 key (使用这种方式无法精确删除缓存数据只能依靠过期时间自动清除) 与 过期时间(Second) 默认的过期时间是配置项目 cache_expire 见  [主配置项目](Cookbook-For-Version-3#主配置-config.php)
 
 **以上操作均可为空并可连续调用**
 
