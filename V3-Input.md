@@ -17,6 +17,10 @@ post / put 方法支持二进制文件传送
 
 Token 等公共验证方法放入 Header 中传送
 
+## Json
+
+待添加
+
 ## Url 构建
 
 ```
@@ -55,9 +59,6 @@ DELETE /v0/user?id=5bfd52f652c0ce084a1c3682
 [{"id":"5bfd52f652c0ce084a1c3682"}]
 ```
 
-## Json
-
-待添加
 
 ***
 
