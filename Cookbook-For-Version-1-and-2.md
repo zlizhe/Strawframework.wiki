@@ -1,7 +1,8 @@
+## The newest Version [🥇Cookbook for v3 (New)](Cookbook-For-Version-3)
 
-_Newest Version 2.0_
+_Version 2.0_
 
-Version 0.1 - 1.15 and Version 2.0
+Version 0.1 - 1.15 and Version 2.0 (Legacy)
 
 ***
 
@@ -34,7 +35,7 @@ return [
     //数据库设置
     'db' => [
         //mysql example
-        'winterspring' => [
+        'mysql' => [
             //数据库类型 目前可用的 mysql | mongodb | mongo(对应老扩展不建议继续使用)
             'DB_TYPE' => 'mysql',
             'DB_HOST' => '127.0.0.1',
@@ -43,29 +44,29 @@ return [
             //数据表前缀,  model 类也可单独设置单一表前缀
             'DB_PREFIX' => '',
             //数据库名称
-            'DB_NAME' => 'winterspring',
+            'DB_NAME' => 'dbname',
             'DB_PORT' => 3306,
             'DB_CHARSET' => 'UTF8',
         ],
         //分布式数据库配置 这里为 4台 mysql 第一台为写数据库 后3台为读数据库
-        'winterspring_multi' => [
+        'multi' => [
             'DB_TYPE' => 'mysql',
             'DB_HOST' => '192.168.0.101,192.168.0.102,192.168.0.103,192.168.0.104',
             'DB_USER' => 'root,root,root,root',
             'DB_PWD'  => '123456,123456,123456,123456',
             'DB_PREFIX' => '',
-            'DB_NAME' => 'winterspring',
+            'DB_NAME' => 'dbname',
             'DB_PORT' => 3306,
             'DB_CHARSET' => 'UTF8',
         ],
         //mongo example
-        'winterspring_mongo' => [
+        'mongo' => [
             'DB_TYPE' => 'mongodb',
             'DB_HOST' => '127.0.0.1',
             'DB_USER' => '',
             'DB_PWD'  => '',
             'DB_PREFIX' => '',
-            'DB_NAME' => 'winterspring',
+            'DB_NAME' => 'dbname',
             'DB_PORT' => 27017
         ],
     ],
@@ -73,12 +74,12 @@ return [
     //cache
     'cache' => [
         //redis cache example
-        'winterspring_redis' => [
+        'redis' => [
             'CACHE_TYPE' => 'redis',
             'CACHE_HOST' => '127.0.0.1',
             'CACHE_USER' => '',
             'CACHE_PWD' => '',
-            'CACHE_PREFIX' => 'winterspring_',
+            'CACHE_PREFIX' => 'ca_',
             'CACHE_PORT' => 6379,
         ],
     ],
@@ -86,7 +87,7 @@ return [
     //所有 modules
     'modules' => [
         //主要
-        'winterspring' => 'www',
+        'strawframework' => 'www',
         //账号系统
         'passport' => 'passport',
         //后台管理 core
@@ -96,7 +97,7 @@ return [
     //模块们使用的协议
     'module_protocol' => [
         //主要
-        'winterspring' => 'http',
+        'strawframework' => 'http',
         //账号系统
         'passport' => 'http',
         //后台管理 core
@@ -106,17 +107,17 @@ return [
     //常用设置
     'config' => [
         //网站域名
-        'site_domain' => 'xwg.cc',
+        'site_domain' => 'strawframework.org',
         //本module
-        'module_name' => 'winterspring',
+        'module_name' => 'strawframework',
         //路由方式
         // PATH_INFO 使用PATH格式Rewrite
         // default 兼容模式
         'router' => 'PATH_INFO',
         //default database
-        'database' => 'winterspring',
+        'database' => 'mongo',
         //是否启用 cache  false or name
-        'cache' => 'winterspring_redis',
+        'cache' => 'redis',
         //默认缓存时间 5min = 300
         'cache_expire' => 1,
     ],
@@ -135,7 +136,7 @@ return [
 ```php
  parent::$config; 本服务下的所有配置（非必要不用使用）
 
- $this->_availableModules;  所有 WinterSpring 中使用到的可通信的服务
+ $this->_availableModules;  所有服务中使用到的可通信的服务
 
  $this->_Gset['site_domain']; 本服务的主域
 
