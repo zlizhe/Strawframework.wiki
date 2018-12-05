@@ -99,7 +99,7 @@ Strawframework # 框架主体
 │       └── Member.php
 ├── Public # 资源类可被 Web Service 访问到的文件夹, 可放置静态资源 css / js 等
 │   ├── index.php
-│   ├── Templates # 放置 HTML 模板
+│   └── Templates # 放置 HTML 模板
 ├── Runtime # 缓存文件夹
 └── Strawframework # 框架主体
 ```
