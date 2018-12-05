@@ -107,6 +107,19 @@ class Code extends \Strawframework\Common\Code{
 }
 ```
 
+## Dvo 输出
+
+由 Model 查询返回的结果集将是一个 Dvo, 若需要输出该 Dvo 结果集可直接使用 Result 方法
+
+```php
+new Result(CODE, MSG, $dvo(DVO_OBJECT)); 
+```
+
+>Result 会自动解析 Dvo (调该 Dvo 的 get 方法, 批量过滤与自定义过滤器会命中) 成 Json (xml / html)
+
+在业务逻辑中若需要对 Dvo 结果集进行变更可直接修改 Dvo Object (For/Foreach) 数组支持的方法该对象同样支持, (array)$dvo 可转换 Dvo 为数组(不建议转换)
+
+
 ## Error
 
 创建任意 Error 拦截器 于 /Protected/Error/ 继承 Error 基类 \Strawframework\Base\Error
