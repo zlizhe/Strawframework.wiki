@@ -208,3 +208,8 @@ throw new \Exception('Mongodb can not provide this method.');
 throw new Strawframework\Base\Error(ERROR_MSG); 
 ```
 该方法抛出 Strawframework 内部的可显示异常或错误, 使用 error_code 10 来区分业务逻辑产生的错误
+
+
+***
+
+➡️ [Log](V3-Log)

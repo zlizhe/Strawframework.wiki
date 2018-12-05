@@ -114,3 +114,8 @@ $this->getRequests()->getFirstName(); //获取上例中的 first_name 传入字�
 > 输出页面请见 [View](V3-View)
 
 > 输出数据请见 [Result](V3-Output)
+
+
+***
+
+➡️ [Request Object](V3-Request-Object)
