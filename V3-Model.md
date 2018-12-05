@@ -321,6 +321,5 @@ $this->options(['method' => 'bulkWrite'])->query([
 
 ***
 
-➡️ [Mysql](V3-Model#Mysql)
-➡️ [Mongodb](V3-Model#Mongodb)
+➡️ [Data View Object](V3-Data-View-Object)
 ➡️ [Cache](V3-Cache)
