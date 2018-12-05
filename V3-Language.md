@@ -29,7 +29,7 @@
 
 **Error 语言包约定**
 
-Error 语言包以 Error名称+Error 命名, 如 User 的语言包为 UserError.php, 如果拦截错误见 [Error 拦截器](V3-Output#Error)
+Error 语言包以 Error名称+Error 命名, 如 User 的语言包为 UserError.php, 如何拦截错误见 [Error 拦截器](V3-Output#Error)
 
 
 > 其中 VERSION 与 Controller 相同, LANG 取系统语言, 若该语言所需语言包不存在则调用配置项目 default_lang 语言包, 所以必须至少保证 default_lang 语言包存在
