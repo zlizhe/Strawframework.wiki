@@ -110,7 +110,7 @@ public function setFollowing(array $follow): User{
 
 following 字段数据如下
 
-```json
+```
 "following": {
     "uid": ObjectId("5bfcd18952c0ce064a215d13"),
     "follow_msg": "Hello, Strawframework",
@@ -134,7 +134,7 @@ public function setOptions(array $options): User
 
 options 字段数据如下
 
-```json
+```
 "options": ["arti", "cut"]
 ```
 
