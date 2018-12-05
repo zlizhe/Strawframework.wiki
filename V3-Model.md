@@ -46,7 +46,7 @@ public function __construct() {
 
 ## 调用
 
-在 **Logic** （且仅能在 Logic）内调用 Model 下的服务
+在 **Logic** （且仅能在 Logic）内调用 Model 下的方法
 
 
 ```php
@@ -56,7 +56,7 @@ $this->getModel('User')->addUser($dvo);
 
 Model 应用于对数据表查询的最细粒度, 每个 Model 应对应一张数据表, 当前 Model 下的方法也应查询本表或以本表作为主表的数据请求, 交由 Logic 进行再处理
 
-Model 支持的方法 insert / getOne / getAll 等 不同数据库见 [Mysql](V3-Mysql) | [Mongodb](V3-Mongodb) 仅支持传入一个 Dvo [Data View Object](V3-Data-View-Object) 作为查询条件或写入对象
+Model 支持的方法 insert / getOne / getAll 等 不同数据库见 [Mysql](V3-Model#Mysql) | [Mongodb](V3-Model#Mongodb) 仅支持传入一个 Dvo [Data View Object](V3-Data-View-Object) 作为查询条件或写入对象
 
 由于 Model 下的方面需要传入一个或多个 Dvo 所以应在 Logic 子类中创建 Dvo 并传入 Model, Model 将返回的 Dvo 或 含有 Dvo 的数组于 Logic 进行分析处理
 
@@ -177,7 +177,7 @@ getAll();
 ```
 
 query 需要传入一个 Dvo
-data 可选择传入一个 [条件构建](V3-Service-Logic#条件构建)
+data 可选择传入一个 [条件构建](V3-Service-Logic#条件构建
 
 ```php
 $this->data($query)->query($dvo)->limit(20)->getAll();
@@ -242,6 +242,78 @@ $this->getLastSql();
 
 ## 数据库专用方法
 
+```php
+$this->getQuery();
+```
+
+可使用 query data options 修饰
+
+开始一个到具体数据库驱动的方法
+
 如 Mysql 执行 Sql, Mongodb aggregate
 
-调用数据库专用方法见 [Mysql](V3-Mysql) | [Mongodb](V3-Mongodb)
+调用数据库专用方法见 [Mysql](V3-Model#Mysql) | [Mongodb](V3-Model#Mongodb)
+
+
+## Mysql
+
+### 执行 SQL
+
+在 Model 中通过调用 getQuery() 来执行部分安全的 SQL 查询
+
+```php
+$this->query("SELECT * FROM `user` WHERE user_name = ':userName'")->data([':userName' => 'zacklee'])->getQuery();
+```
+
+> query 中传入 sql 语句, data 中传入一个 Pdo 绑定数组用于绑定数据
+
+> Mysql 中可以用 Pdo 绑定来替代 [条件构建](V3-Service-Logic#条件构建) 进行数据绑定, 禁止直接将变量拼接进 sql 语句
+
+## Mongodb
+
+### Aggregate
+
+在 Model 中通过调用 getQuery() 来执行 aggregate
+
+```php
+$this->options(['method' => 'aggregate'])->query([
+    ['$group' => ['_id' => '$state', 'count' => ['$sum' => 1]]],
+    ['$sort' => ['count' => -1]],
+    ['$limit' => 5],
+    ['$match' => [
+        'user_name' => ':userName'
+    ]]
+])->data([
+    ':userName' => 'zacklee'
+])->getQuery();
+```
+
+> options 中指定 'method' 参数为 'aggregate', query 中传入 aggregate 条件, 若传入 $match 则需要使用 data 方法传入 [条件构建](V3-Service-Logic#条件构建) 进行数据绑定
+
+> 关于 aggregate Mongodb php 的说明 https://docs.mongodb.com/php-library/master/tutorial/crud/#complex-queries-with-aggregation
+
+> https://docs.mongodb.com/manual/core/aggregation-pipeline/
+
+
+### 其他查询
+
+*Example*
+
+**bulkWrite**
+
+为 options 传入 method "bulkWrite" 执行操作
+
+```php
+$this->options(['method' => 'bulkWrite'])->query([
+    [ 'deleteMany' => [ $filter ] ],
+    [ 'deleteOne'  => [ $filter ] ],
+    [ 'insertOne'  => [ $document ] ],
+    [ 'replaceOne' => [ $filter, $replacement, $options ] ],
+    [ 'updateMany' => [ $filter, $update, $options ] ],
+    [ 'updateOne'  => [ $filter, $update, $options ] ],
+])->getQuery();
+```
+
+> Mongodb 若需要传入变量都需要通过 data 方法 [条件构建](V3-Service-Logic#条件构建) 进行数据绑定 
+
+> 支持的查询 https://docs.mongodb.com/php-library/master/reference/class/MongoDBCollection/

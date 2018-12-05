@@ -15,7 +15,7 @@ use Strawframework\Base\Service;
 class Member extends Service
 ```
 
-## 调用
+## Service 调用
 
 在 **Controller** （且仅能在 Controller）内调用 Service 下的服务
 
@@ -47,7 +47,7 @@ use Strawframework\Base\Logic;
 class User extends Logic
 ```
 
-## 调用
+## Logic 调用
 
 当前业务中需要的 **常量** 应定义于 Logic 类中
 
