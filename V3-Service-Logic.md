@@ -142,6 +142,12 @@ $dvo->_setAlias('age', 'minAge', 30)
 $dvo->_setArrayAlias('age', 'ages', [10,20,30])
 ```
 
+> 别名/数组别名 若不想使用原字段类型或原字段的 set 方法, 传入原字段值为 false 即可
+
+```php
+$dvo->_setAlias(false, 'minAge', '30');//minAge is string
+```
+
 
 ### 条件构建
 
