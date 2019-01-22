@@ -177,7 +177,7 @@ getAll();
 ```
 
 query 需要传入一个 Dvo
-data 可选择传入一个 [条件构建](V3-Service-Logic#条件构建
+data 可选择传入一个 [条件构建](V3-Service-Logic#条件构建)
 
 ```php
 $this->data($query)->query($dvo)->limit(20)->getAll();
