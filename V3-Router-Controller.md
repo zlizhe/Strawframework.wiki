@@ -24,7 +24,7 @@ class User extends Controller
 *Controller 只负责转发当前的业务逻辑至 Service (见 [Service](V3-Service-Logic#Service)), 必要时携带 Ro 传入对象 $this->getRequests()*
 
 
-> 申明 Ro 后即可通过 Url /VERSION/CONTROLLER_NAME/URI 访问至 类下的方法(不申明 Ro 的 Controoler 类仅可用于内部调用), 该 Class 下所有 方法 使用的传入值(即 Article Ro)于 Ro/VERSION/Article 处申明
+> 申明 Ro 后即可通过 Url /VERSION/CONTROLLER_NAME/URI 访问至 类下的方法(不申明 Ro 的 Controller 类仅可用于内部调用), 该 Class 下所有 方法 使用的传入值(即 Article Ro)于 Ro/VERSION/Article 处申明
 
 ```php
 namespace Ro\v0;
